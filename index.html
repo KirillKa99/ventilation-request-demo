@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="Интерактивный пример заявки на осмотр вытяжки кафе для ООО «СЭС» в Санкт-Петербурге.">
+  <title>Осмотр вытяжки для кафе · ООО «СЭС»</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+  <script type="module" src="./scene.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="layout top-inner">
+      <a class="brand" href="#top" aria-label="ООО СЭС, начало страницы">
+        <span class="brand-mark" aria-hidden="true">СЭС</span>
+        <span><strong>ООО «СЭС»</strong><small>Санитарная экологическая служба</small></span>
+      </a>
+      <a class="top-phone" href="tel:+78126144861">+7 (812) 614-48-61</a>
+    </div>
+  </header>
+
+  <main class="layout" id="top">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="location">Санкт-Петербург и Ленинградская область</p>
+        <h1 id="page-title">Осмотр вытяжки<br> <span>для кафе и ресторанов</span></h1>
+        <p class="intro-description">Укажите, что нужно почистить. Инженер ООО «СЭС» уточнит задачу и согласует бесплатный осмотр.</p>
+        <a class="button primary hero-button" href="#request">Заполнить заявку</a>
+      </div>
+      <figure class="hero-image">
+        <div class="model-stage" id="equipment-model">
+          <img class="model-fallback" src="./assets/ventilation.webp" width="880" height="590" alt="Пример кухонной вытяжки в общепите" fetchpriority="high">
+        </div>
+        <figcaption class="model-controls">
+          <span>3D-модель вытяжки</span>
+          <div class="rotation-buttons">
+            <button type="button" id="rotate-model-left" aria-label="Повернуть модель влево">⟲</button>
+            <button type="button" id="rotate-model-right" aria-label="Повернуть модель вправо">⟳</button>
+          </div>
+        </figcaption>
+      </figure>
+    </section>
+
+    <div class="workspace">
+      <section id="request" class="panel request" aria-labelledby="request-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="request-title">Заявка на осмотр</h2>
+            <p>Выберите нужные работы. Можно отметить несколько.</p>
+          </div>
+          <button type="button" class="button sample" id="fill-example" data-photo="./assets/ventilation.webp">Заполнить пример</button>
+        </div>
+
+        <form id="request-form" method="dialog">
+          <fieldset>
+            <legend>Что нужно почистить?</legend>
+            <div class="options">
+              <label class="option"><input type="checkbox" name="scope" value="Вытяжной зонт"><span>Вытяжной зонт</span></label>
+              <label class="option"><input type="checkbox" name="scope" value="Жировые фильтры"><span>Жировые фильтры</span></label>
+              <label class="option"><input type="checkbox" name="scope" value="Воздуховод"><span>Воздуховод</span></label>
+              <label class="option"><input type="checkbox" name="scope" value="Вытяжной вентилятор"><span>Вытяжной вентилятор</span></label>
+            </div>
+          </fieldset>
+
+          <div class="fields">
+            <label class="field">Объект или адрес <span class="optional">по желанию</span>
+              <input name="address" maxlength="160" placeholder="Кафе, улица и номер дома">
+            </label>
+            <label class="field">Что важно знать инженеру? <span class="optional">по желанию</span>
+              <textarea name="note" rows="2" maxlength="500" placeholder="Например, к вытяжке можно подойти после закрытия кафе"></textarea>
+            </label>
+            <label class="upload" for="photo">
+              <input type="file" id="photo" accept="image/*" aria-describedby="photo-state">
+              <span class="upload-icon" aria-hidden="true">＋</span>
+              <span><strong>Прикрепить фото вытяжки</strong><span id="photo-state" aria-live="polite">По желанию, до 10 МБ</span></span>
+            </label>
+            <img class="preview-photo" id="photo-preview" alt="Фото к заявке" hidden>
+            <div class="contacts-fields">
+              <label class="field">Как к вам обращаться?
+                <input name="contact" maxlength="90" autocomplete="name" placeholder="Имя" required>
+              </label>
+              <label class="field">Телефон для связи
+                <input name="phone" maxlength="26" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required>
+              </label>
+            </div>
+          </div>
+
+          <p id="form-status" role="status" aria-live="polite" class="form-status"></p>
+          <div class="submit-area">
+            <button type="submit" class="button primary">Посмотреть заявку инженера</button>
+            <small>Данные остаются в этой вкладке.</small>
+          </div>
+        </form>
+      </section>
+
+      <aside class="panel office" aria-labelledby="office-title">
+        <h2 id="office-title">Кто примет заявку</h2>
+        <div class="person">
+          <span class="initials" aria-hidden="true">ПК</span>
+          <div><strong>Павел Андреевич Круглов</strong><span>Генеральный директор ООО «СЭС»</span></div>
+        </div>
+        <p>На осмотре инженер проверит состав вытяжки и доступ к оборудованию. Объём и время работ согласуются после выезда.</p>
+        <div class="office-contact">
+          <a href="tel:+78126144861">+7 (812) 614-48-61</a>
+          <a href="https://t.me/ses_kruglov">Написать Павлу в Telegram</a>
+        </div>
+      </aside>
+
+      <section class="panel engineer" id="engineer" tabindex="-1" aria-labelledby="engineer-title" hidden>
+        <div class="engineer-head">
+          <div><h2 id="engineer-title">Карточка инженера</h2><p>Осмотр вентиляции кафе · ООО «СЭС»</p></div>
+          <span class="state">Новая заявка</span>
+        </div>
+        <dl class="details">
+          <div><dt>Работы</dt><dd data-value="scope"></dd></div>
+          <div><dt>Объект</dt><dd data-value="address"></dd></div>
+          <div><dt>Контакт</dt><dd data-value="contact"></dd></div>
+          <div><dt>Телефон</dt><dd data-value="phone"></dd></div>
+          <div><dt>Комментарий</dt><dd data-value="note"></dd></div>
+        </dl>
+        <figure class="engineer-attachment">
+          <figcaption>Фото к заявке</figcaption>
+          <img id="engineer-photo" alt="Фото, приложенное к заявке" hidden>
+          <p id="engineer-photo-none">Фото не приложено</p>
+        </figure>
+        <button type="button" class="button sample" id="start-over">Заполнить заново</button>
+      </section>
+    </div>
+  </main>
+
+  <footer class="layout footer">
+    <div><strong>ООО «Санитарная Экологическая Служба»</strong><span>Санкт-Петербург, 2-й Муринский пр., 10 к. 1, пом. 17Н</span><span>ИНН 7811611814</span></div>
+    <div><a href="mailto:info@dezinsektor.spb.ru">info@dezinsektor.spb.ru</a><a href="https://dezinsektor.spb.ru/uslugi-i-tseny/vent.html">Страница услуги ООО «СЭС»</a></div>
+    <p>Интерактивный пример для ООО «СЭС»</p>
+  </footer>
+</body>
+</html>
