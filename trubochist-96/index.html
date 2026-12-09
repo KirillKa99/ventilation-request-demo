@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="Интерактивный пример заявки для «Трубочист-96». Дымоход печи и вентиляция кухни за один выезд.">
+  <title>Заявка на осмотр · Трубочист-96</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="layout top-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">Т96</span>
+        <span><strong>Трубочист-96</strong><small>Дымоходы, печи и вентиляция</small></span>
+      </a>
+      <a class="top-phone" href="tel:+79326017377">+7 (932) 601-73-77</a>
+    </div>
+  </header>
+
+  <main class="layout" id="top">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="location">Екатеринбург и Свердловская область</p>
+        <h1 id="page-title">Осмотр дымохода <span>и вентиляции</span></h1>
+        <p class="intro-description">Отметьте работы и покажите каждое место на фото. Мастер увидит, что проверить за один выезд.</p>
+        <a class="button primary hero-button" href="#request">Заполнить заявку</a>
+      </div>
+      <figure class="hero-image">
+        <div class="model-stage">
+          <img class="model-fallback" src="./assets/ventilation.webp" width="880" height="590" alt="Вытяжной зонт над оборудованием на кухне кафе" fetchpriority="high">
+        </div>
+      </figure>
+    </section>
+
+    <div class="workspace">
+      <section id="request" class="panel request" aria-labelledby="request-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="request-title">Заявка на осмотр</h2>
+            <p>Выберите одну или обе работы.</p>
+          </div>
+          <button type="button" class="button sample" id="fill-example">Заполнить пример</button>
+        </div>
+        <form id="request-form" method="dialog">
+          <fieldset>
+            <legend>Что нужно проверить?</legend>
+            <div class="options">
+              <label class="option"><input type="checkbox" name="work" value="chimney" aria-controls="chimney-fields"><span>Дымоход печи</span></label>
+              <label class="option"><input type="checkbox" name="work" value="ventilation" aria-controls="ventilation-fields"><span>Вентиляция кухни</span></label>
+            </div>
+          </fieldset>
+
+          <div class="fields">
+            <fieldset class="work-fields" id="chimney-fields" hidden disabled>
+              <legend>Дымоход печи</legend>
+              <label class="upload" for="chimney-photo">
+                <input type="file" id="chimney-photo" accept="image/jpeg,image/png,image/webp" aria-describedby="chimney-status">
+                <span class="upload-icon" aria-hidden="true">＋</span>
+                <span><strong>Добавить фото дымохода</strong><span class="photo-status" id="chimney-status" aria-live="polite">JPG, PNG или WebP до 2 МБ</span></span>
+              </label>
+              <img class="preview-photo" id="chimney-preview" alt="Снимок дымохода" hidden>
+              <label class="field">Подпись к фото <span class="optional">по желанию</span>
+                <input name="chimney-caption" maxlength="160" placeholder="Где снято и что нужно проверить">
+              </label>
+            </fieldset>
+            <fieldset class="work-fields" id="ventilation-fields" hidden disabled>
+              <legend>Вентиляция кухни</legend>
+              <label class="upload" for="ventilation-photo">
+                <input type="file" id="ventilation-photo" accept="image/jpeg,image/png,image/webp" aria-describedby="ventilation-status">
+                <span class="upload-icon" aria-hidden="true">＋</span>
+                <span><strong>Добавить фото вентиляции</strong><span class="photo-status" id="ventilation-status" aria-live="polite">JPG, PNG или WebP до 2 МБ</span></span>
+              </label>
+              <img class="preview-photo" id="ventilation-preview" alt="Снимок вентиляции" hidden>
+              <label class="field">Подпись к фото <span class="optional">по желанию</span>
+                <input name="ventilation-caption" maxlength="160" placeholder="Например, доступ через люк над мойкой">
+              </label>
+            </fieldset>
+            <label class="field">Объект или адрес <span class="optional">по желанию</span>
+              <input name="address" maxlength="160" placeholder="Название кафе, район и адрес" autocomplete="street-address">
+            </label>
+            <label class="field">Когда и как можно попасть на кухню? <span class="optional">по желанию</span>
+              <textarea name="access" rows="2" maxlength="360" placeholder="Например, после 22:30 через служебный вход"></textarea>
+            </label>
+            <div class="contacts-fields">
+              <label class="field">Как к вам обращаться?
+                <input name="contact" maxlength="90" autocomplete="name" placeholder="Имя" required>
+              </label>
+              <label class="field">Телефон для связи
+                <input name="phone" maxlength="26" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required>
+              </label>
+            </div>
+          </div>
+
+          <p id="form-status" role="status" class="form-status"></p>
+          <div class="submit-area">
+            <button type="submit" class="button primary">Посмотреть карточку мастера</button>
+            <small>Данные остаются в этой вкладке.</small>
+          </div>
+        </form>
+      </section>
+
+      <aside class="panel office" aria-labelledby="office-title">
+        <h2 id="office-title">Мастер</h2>
+        <div class="person">
+          <span class="initials" aria-hidden="true">АП</span>
+          <div><strong>Александр Павлов</strong><span>Трубочист-96</span></div>
+        </div>
+        <p>Уточняет работы по фото и согласует время выезда.</p>
+        <div class="office-contact">
+          <a href="tel:+79326017377">+7 (932) 601-73-77</a>
+          <a href="https://t.me/trubochist96info">Написать в Telegram</a>
+        </div>
+      </aside>
+
+      <section class="panel engineer" id="engineer" tabindex="-1" aria-labelledby="engineer-title" hidden>
+        <div class="engineer-head">
+          <div><h2 id="engineer-title">Карточка мастера</h2><p>Так будет выглядеть заявка на осмотр.</p></div>
+        </div>
+        <dl class="details">
+          <div><dt>Объект</dt><dd data-value="address"></dd></div>
+          <div><dt>Доступ</dt><dd data-value="access"></dd></div>
+          <div><dt>Контакт</dt><dd data-value="contact"></dd></div>
+          <div><dt>Телефон</dt><dd data-value="phone"></dd></div>
+        </dl>
+        <div id="selected-works" class="selected-works" aria-label="Работы и фотографии"></div>
+        <div class="submit-area">
+          <button type="button" class="button sample" id="edit-request">Изменить заявку</button>
+          <button type="button" class="button reset" id="reset-request">Очистить</button>
+        </div>
+      </section>
+      <template id="selected-work-template">
+        <article class="selected-work">
+          <h3></h3>
+          <figure class="engineer-attachment" hidden>
+            <img alt="">
+            <figcaption></figcaption>
+          </figure>
+          <p class="work-note"></p>
+        </article>
+      </template>
+    </div>
+  </main>
+
+  <footer class="layout footer">
+    <div><strong>Трубочист-96</strong><span>Екатеринбург, ул. Владимира Высоцкого, 40А</span></div>
+    <div><a href="https://trubochist-96.ru/kontakty/">Официальные контакты</a></div>
+    <p>Персональный пример для Александра Павлова</p>
+  </footer>
+</body>
+</html>
