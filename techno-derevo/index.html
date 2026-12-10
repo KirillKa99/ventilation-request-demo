@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fb">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Пробная форма расчёта заказа и карточка менеджера.">
+  <title>Заявка на расчёт</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="cases.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="brand" id="brand" href="#order" aria-label="К форме заявки">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span id="brand-name">Пробная заявка</span>
+      </a>
+      <nav class="tabs" aria-label="Разделы">
+        <a id="open-order" href="#order" aria-current="page">Форма</a>
+        <a id="open-manager" href="#manager">Менеджер</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <p id="unavailable" class="notice notice-error" hidden>Этот пример сейчас недоступен. Проверьте ссылку.</p>
+
+    <section id="order-view" aria-labelledby="order-title" hidden>
+      <div class="intro">
+        <h1 id="order-title" tabindex="-1"></h1>
+        <p id="order-subtitle"></p>
+      </div>
+      <div class="order-grid">
+        <form id="order-form" class="panel" aria-labelledby="form-title">
+          <h2 id="form-title">Параметры заказа</h2>
+          <div class="field-grid" id="case-fields"></div>
+          <fieldset id="attachments" class="files">
+            <legend>Вложения</legend>
+            <div class="file-list" id="case-files"></div>
+            <button type="button" class="soft-button" id="use-sample-files">Добавить тестовые файлы</button>
+          </fieldset>
+          <div class="contact-row">
+            <span>Контакт для ответа</span>
+            <strong>Тестовый клиент</strong>
+          </div>
+          <button type="submit" class="primary-button" id="submit-demo">Создать пробную заявку</button>
+          <p class="note">Заявка и названия вложений сохраняются в этом браузере.</p>
+          <p id="form-error" class="notice notice-error" role="alert" hidden></p>
+        </form>
+
+        <aside class="panel summary" aria-labelledby="summary-title">
+          <h2 id="summary-title">Что увидит менеджер</h2>
+          <dl id="live-details" class="details"></dl>
+          <p class="manager-note" id="live-hint"></p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="manager-view" aria-labelledby="manager-title" hidden>
+      <div class="intro">
+        <h1 id="manager-title" tabindex="-1">Карточка менеджера</h1>
+        <p id="demo-status" class="notice" role="status" hidden></p>
+      </div>
+      <div id="manager-empty" class="panel empty" hidden>
+        <h2>Пробных заявок пока нет</h2>
+        <a class="soft-button" href="#order">Перейти к форме</a>
+      </div>
+      <article id="manager-card" class="panel manager-card" aria-labelledby="saved-title" hidden>
+        <div class="card-header">
+          <h2 id="saved-title"></h2>
+          <span class="status-chip">К проверке</span>
+        </div>
+        <dl id="manager-details" class="details"></dl>
+        <p class="manager-note" id="manager-hint"></p>
+        <div class="card-footer">
+          <p id="order-number" class="note"></p>
+          <a class="soft-button" href="#order">К форме заказа</a>
+        </div>
+      </article>
+    </section>
+
+    <noscript><p class="notice notice-error">Включите JavaScript, чтобы заполнить форму и открыть карточку менеджера.</p></noscript>
+  </main>
+</body>
+</html>
